@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Build Your Plan Hero · Variant A · Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── Brand tokens ─── */
+@font-face{font-family:'GI';src:url('fonts/GlacialIndifference-Regular.otf') format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'GI';src:url('fonts/GlacialIndifference-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'GI';src:url('fonts/GlacialIndifference-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'GI';src:url('fonts/GlacialIndifference-Bold.otf') format('opentype');font-weight:800;font-display:swap}
+
+:root{
+  --c:#3A3A3B;    /* Charcoal */
+  --f:#586B55;    /* Forest */
+  --f2:#4A5C47;   /* Forest darker */
+  --s:#ABBBA1;    /* Sage */
+  --m:#806983;    /* Mauve */
+  --l:#AE9EB8;    /* Lilac */
+  --lin:#E5DCD3;  /* Linen */
+  --cr:#FAF9F6;   /* Cream */
+  --warm:#F5F2ED; /* Warm gray */
+  --dk:#2E2E31;
+  --ink:#1E1C1A;
+  --ease-in:cubic-bezier(0.16,1,0.3,1);
+  --ease-inter:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'GI','Glacial Indifference','Inter',sans-serif;background:var(--cr);color:var(--c);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(88,107,85,0.22)}
+
+/* ─── Preview badge ─── */
+.preview-badge{position:fixed;top:12px;left:12px;z-index:1000;padding:6px 12px;background:rgba(30,28,26,0.86);color:rgba(250,249,246,0.90);backdrop-filter:blur(10px);border-radius:999px;font-size:10px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;font-family:'GI',sans-serif;border:1px solid rgba(250,249,246,0.14)}
+.preview-badge b{color:#fff;font-weight:800;margin-right:6px}
+
+/* ─── Sticky header (glassmorphism) ─── */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px clamp(20px,3vw,32px);background:rgba(250,249,246,0.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(58,58,59,0.04);display:flex;align-items:center;justify-content:space-between}
+.hdr-mark{font-family:'Playfair Display',serif;font-weight:400;font-style:normal;font-size:1.15rem;color:var(--c);letter-spacing:-0.005em}
+.hdr-mark b{font-weight:600}
+.hdr-mark em{font-style:italic;color:var(--f);font-weight:500}
+.hdr-nav{display:flex;gap:clamp(14px,2vw,28px);align-items:center}
+.hdr-link{font-family:'GI',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:rgba(58,58,59,0.62);text-decoration:none;transition:color 0.25s}
+.hdr-link:hover{color:var(--c)}
+.hdr-cta{background:var(--f);color:#fff;padding:10px 22px;border-radius:999px;font-family:'GI',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 22px rgba(88,107,85,0.22);transition:background 0.25s ease,transform 0.25s ease}
+.hdr-cta:hover{background:var(--f2);transform:translateY(-1px)}
+@media(max-width:700px){.hdr-nav .hdr-link{display:none}}
+
+/* ─── Hero section ─── */
+.hero{padding:clamp(96px,14vh,132px) clamp(20px,3vw,32px) clamp(28px,4vh,44px);max-width:1400px;margin:0 auto}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,4vw,64px);align-items:center;min-height:calc(100vh - 220px)}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:clamp(28px,4vh,44px);min-height:auto}}
+
+/* ─ Left column ─ */
+.left{max-width:520px}
+.strip{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;background:rgba(88,107,85,0.06);border:1px solid rgba(88,107,85,0.12);border-radius:999px;font-family:'GI',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--f);margin-bottom:clamp(20px,3vh,30px)}
+.strip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--f);animation:pulse 2.8s var(--ease-in) infinite}
+@keyframes pulse{0%,100%{opacity:0.55;transform:scale(1)}50%{opacity:1;transform:scale(1.20)}}
+.strip b{color:rgba(58,58,59,0.42);font-weight:700;letter-spacing:0.24em}
+
+.h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-style:normal;font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.02;color:var(--c);letter-spacing:-0.02em;margin-bottom:clamp(18px,2.5vh,26px)}
+.h1 em{font-style:italic;font-weight:600;color:var(--f)}
+
+.sub{font-size:clamp(0.98rem,1.15vw,1.08rem);color:rgba(58,58,59,0.66);line-height:1.75;font-weight:300;margin-bottom:clamp(26px,4vh,38px);max-width:460px}
+.sub b{font-weight:400;color:var(--c)}
+
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.cta-p{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;background:var(--f);color:#fff;border-radius:999px;font-family:'GI',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 28px rgba(88,107,85,0.22);transition:background 0.25s,transform 0.25s,box-shadow 0.25s}
+.cta-p:hover{background:var(--f2);transform:translateY(-2px);box-shadow:0 14px 40px rgba(88,107,85,0.32)}
+.cta-p svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;transition:transform 0.25s}
+.cta-p:hover svg{transform:translateX(4px)}
+.cta-g{display:inline-flex;align-items:center;padding:15px 26px;background:transparent;color:var(--c);border:1.5px solid rgba(58,58,59,0.12);border-radius:999px;font-family:'GI',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;transition:all 0.25s}
+.cta-g:hover{border-color:rgba(88,107,85,0.42);background:rgba(88,107,85,0.03);transform:translateY(-2px)}
+
+.trust{font-size:0.78rem;color:rgba(58,58,59,0.42);line-height:1.6;font-weight:300;margin-top:6px}
+.trust b{color:rgba(58,58,59,0.62);font-weight:400}
+
+/* ─ Right column · The Ledger ─ */
+.ledger{background:#fff;border:1px solid rgba(58,58,59,0.06);border-radius:1.5rem;padding:clamp(24px,2.6vw,32px);box-shadow:0 2px 4px rgba(58,58,59,0.02),0 30px 68px -34px rgba(88,107,85,0.22);position:relative;overflow:hidden}
+.ledger::before{content:'';position:absolute;inset:-40% 40% 40% -40%;background:radial-gradient(ellipse at 30% 30%,rgba(88,107,85,0.08) 0%,transparent 60%);pointer-events:none;animation:breathe 8s var(--ease-in) infinite}
+@keyframes breathe{0%,100%{opacity:0.55;transform:scale(1)}50%{opacity:0.95;transform:scale(1.06)}}
+
+.ledger-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(16px,2vh,22px);position:relative;z-index:1}
+.ledger-lbl{font-family:'GI',sans-serif;font-size:9px;font-weight:800;letter-spacing:0.42em;text-transform:uppercase;color:var(--f);opacity:0.72}
+.ledger-meta{font-family:'GI',sans-serif;font-size:9px;font-weight:400;letter-spacing:0.24em;text-transform:uppercase;color:rgba(58,58,59,0.35);font-style:italic}
+.ledger-progress{display:flex;gap:5px;align-items:center}
+.pdot{width:6px;height:6px;border-radius:50%;background:rgba(88,107,85,0.20);transition:all 0.4s var(--ease-in)}
+.pdot.on{background:var(--f);width:22px;border-radius:999px;box-shadow:0 0 0 3px rgba(88,107,85,0.10)}
+
+.ledger-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;background:rgba(88,107,85,0.05);border-radius:999px;margin-bottom:clamp(20px,2.6vh,28px);position:relative;z-index:1}
+.tab{border:none;background:transparent;padding:10px 14px;border-radius:999px;font-family:'GI',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:rgba(58,58,59,0.55);cursor:pointer;transition:all 0.35s var(--ease-inter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab:hover{color:var(--c)}
+.tab.on{background:#fff;color:var(--c);box-shadow:0 3px 10px rgba(58,58,59,0.06),0 1px 2px rgba(58,58,59,0.04)}
+
+.ledger-body{position:relative;min-height:clamp(360px,44vh,420px);z-index:1}
+.panel{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 0.45s var(--ease-in);display:flex;flex-direction:column;gap:clamp(16px,2.4vh,22px)}
+.panel.on{opacity:1;pointer-events:auto;position:relative}
+
+.pnl-ind{display:inline-block;font-family:'GI',sans-serif;font-size:8.5px;font-weight:800;letter-spacing:0.42em;text-transform:uppercase;color:rgba(58,58,59,0.42);align-self:flex-start;padding-bottom:12px;border-bottom:1px dotted rgba(58,58,59,0.14);width:100%}
+
+/* Hero stat inside panel */
+.hero-stat{display:flex;flex-direction:column;gap:6px}
+.hero-stat .num{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(3rem,6.2vw,4.6rem);line-height:0.94;letter-spacing:-0.025em;color:var(--f);font-variant-numeric:tabular-nums}
+.hero-stat .delta{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:5px 12px;background:rgba(88,107,85,0.10);border:1px solid rgba(88,107,85,0.18);border-radius:999px;font-family:'GI',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:0.10em;color:var(--f);opacity:0;transform:translateY(6px);transition:all 0.5s var(--ease-in) 1.2s}
+.hero-stat .delta.show{opacity:1;transform:none}
+.hero-stat .delta::before{content:'';width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--f)}
+.hero-stat .lbl{font-family:'GI',sans-serif;font-size:0.82rem;font-weight:400;color:rgba(58,58,59,0.55);letter-spacing:0.03em;margin-top:2px}
+
+.side-stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,20px);padding:clamp(14px,1.8vh,18px) 0;border-top:1px dotted rgba(58,58,59,0.14);border-bottom:1px dotted rgba(58,58,59,0.14)}
+.side{display:flex;flex-direction:column;gap:4px}
+.side .num{font-family:'Playfair Display',Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(1.5rem,2.2vw,1.85rem);line-height:1;letter-spacing:-0.015em;color:var(--c);font-variant-numeric:tabular-nums}
+.side .lbl{font-family:'GI',sans-serif;font-size:0.72rem;font-weight:400;color:rgba(58,58,59,0.55);letter-spacing:0.03em;line-height:1.4}
+.side .delta{font-family:'GI',sans-serif;font-size:0.68rem;font-weight:700;color:var(--f);letter-spacing:0.03em;margin-top:2px;opacity:0;transition:opacity 0.5s var(--ease-in) 1.35s}
+.side .delta.show{opacity:1}
+
+.pnl-quote{margin:0;padding:0;border:none;font-family:'Playfair Display',Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(0.95rem,1.08vw,1.05rem);line-height:1.52;color:rgba(58,58,59,0.85);letter-spacing:-0.002em}
+.pnl-quote em{font-style:italic;font-weight:500;color:var(--f)}
+.pnl-quote cite{display:block;margin-top:10px;font-family:'GI',sans-serif;font-style:normal;font-size:0.68rem;font-weight:700;letter-spacing:0.20em;text-transform:uppercase;color:rgba(58,58,59,0.45)}
+
+/* ─── Proof Trail (marquee) ─── */
+.trail-wrap{margin:clamp(28px,4vh,40px) auto 0;max-width:1400px;padding:0 clamp(20px,3vw,32px);position:relative}
+.trail{position:relative;overflow:hidden;padding:clamp(14px,1.6vh,18px) 0;border-top:1px solid rgba(58,58,59,0.06);border-bottom:1px solid rgba(58,58,59,0.06)}
+.trail::before,.trail::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.trail::before{left:0;background:linear-gradient(90deg,var(--cr) 0%,transparent 100%)}
+.trail::after{right:0;background:linear-gradient(270deg,var(--cr) 0%,transparent 100%)}
+.trail-lbl{position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:3;padding:6px 14px 6px 0;background:var(--cr);font-family:'GI',sans-serif;font-size:8.5px;font-weight:800;letter-spacing:0.42em;text-transform:uppercase;color:var(--f);opacity:0.62}
+.trail-track{display:inline-flex;gap:clamp(20px,3vw,32px);white-space:nowrap;padding-left:clamp(140px,15vw,180px);animation:marquee 55s linear infinite;font-family:'GI',sans-serif;font-size:0.86rem;color:rgba(58,58,59,0.62);line-height:1;font-weight:300;align-items:center}
+.trail:hover .trail-track{animation-duration:180s}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.trail-item b{color:var(--c);font-weight:400}
+.trail-item em{font-style:normal;color:var(--f);font-weight:700;letter-spacing:0.02em}
+.trail-sep{color:rgba(58,58,59,0.22);font-size:1.4em;line-height:0}
+
+/* ─── Reduced motion ─── */
+@media(prefers-reduced-motion:reduce){
+  .strip::before,.ledger::before,.trail-track{animation:none}
+  .panel{transition:none}
+}
+
+/* ─── Mobile refinements ─── */
+@media(max-width:760px){
+  .ledger{padding:22px}
+  .hero-stat .num{font-size:2.6rem}
+  .tab{font-size:9.5px;padding:9px 10px;letter-spacing:0.14em}
+  .side-stats{grid-template-columns:1fr;gap:14px}
+  .trail::before,.trail::after{width:40px}
+  .trail-lbl{position:relative;transform:none;top:auto;padding:0 14px 6px 0;display:block}
+  .trail{padding-top:32px}
+  .trail-track{padding-left:0;animation-duration:38s}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-badge"><b>PREVIEW</b> Hero Redesign · Variant A · The Ledger</div>
+
+<header class="hdr" role="banner">
+  <a class="hdr-mark" href="build-your-plan.html"><b>Fourth</b> <em>Ground</em></a>
+  <nav class="hdr-nav">
+    <a class="hdr-link" href="build-your-plan.html#packages">Packages</a>
+    <a class="hdr-link" href="build-your-plan.html#results">Results</a>
+    <a class="hdr-link" href="build-your-plan.html#alacarte">A La Carte</a>
+    <a class="hdr-cta" href="build-your-plan.html#book">Book a Call</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-grid">
+
+      <!-- LEFT · Editorial statement -->
+      <div class="left">
+        <div class="strip">
+          <span>Build Your Growth Plan</span>
+          <b>&middot; Hero Preview</b>
+        </div>
+        <h1 class="h1" id="h1">Real Filipino brands. <em>Real revenue moved.</em></h1>
+        <p class="sub">Sales up <b>40%</b> in the first month. Ad spend cut by <b>60%</b>. Weekends packed at Tionko. These are receipts from Fourth Ground clients this year. <b>Read the numbers first, then decide.</b></p>
+        <div class="ctas">
+          <a class="cta-p" href="build-your-plan.html#book">Book a Strategy Call
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="cta-g" href="build-your-plan.html#packages">See Growth Plans</a>
+        </div>
+        <p class="trust">No obligation &middot; No generic pitch &middot; <b>Just a clear conversation about where your business is and where it should be.</b></p>
+      </div>
+
+      <!-- RIGHT · The Ledger -->
+      <div class="right">
+        <div class="ledger" id="ledger">
+
+          <header class="ledger-hd">
+            <span class="ledger-lbl">Client Ledger</span>
+            <div class="ledger-progress" aria-hidden="true">
+              <span class="pdot on" data-i="0"></span>
+              <span class="pdot" data-i="1"></span>
+              <span class="pdot" data-i="2"></span>
+            </div>
+            <span class="ledger-meta">30-day view</span>
+          </header>
+
+          <nav class="ledger-tabs" role="tablist" aria-label="Featured client engagement">
+            <button class="tab on" role="tab" aria-selected="true" data-i="0" type="button">MACE by Dr Mace</button>
+            <button class="tab" role="tab" aria-selected="false" data-i="1" type="button">Ramenikko</button>
+            <button class="tab" role="tab" aria-selected="false" data-i="2" type="button">Magical Gems</button>
+          </nav>
+
+          <div class="ledger-body">
+
+            <!-- Panel 0 · MACE -->
+            <article class="panel on" role="tabpanel" data-i="0" aria-labelledby="tab-0">
+              <span class="pnl-ind">Medical Aesthetic Clinic &middot; 30 days</span>
+              <div class="hero-stat">
+                <span class="num" data-target="1885400" data-format="int">0</span>
+                <span class="delta" data-delta="+2,000%"></span>
+                <span class="lbl">monthly views on organic posts</span>
+              </div>
+              <div class="side-stats">
+                <div class="side">
+                  <span class="num" data-target="581" data-format="int">0</span>
+                  <span class="lbl">direct messages</span>
+                  <span class="delta" data-delta="+174.5%"></span>
+                </div>
+                <div class="side">
+                  <span class="num" data-target="487" data-format="int">0</span>
+                  <span class="lbl">new patient contacts</span>
+                  <span class="delta" data-delta="+168.6%"></span>
+                </div>
+              </div>
+              <blockquote class="pnl-quote">"Our premium treatments became <em>our highest-converting offers.</em> Their strategy works."
+                <cite>Medical Aesthetic Clinic, founder</cite>
+              </blockquote>
+            </article>
+
+            <!-- Panel 1 · Ramenikko -->
+            <article class="panel" role="tabpanel" data-i="1" aria-labelledby="tab-1">
+              <span class="pnl-ind">Restaurant &middot; Davao &middot; 30 days</span>
+              <div class="hero-stat">
+                <span class="num" data-target="900000" data-format="php-k">0</span>
+                <span class="delta" data-delta="in 1 month"></span>
+                <span class="lbl">new revenue at Ramenikko</span>
+              </div>
+              <div class="side-stats">
+                <div class="side">
+                  <span class="num" data-target="40" data-format="pct">0</span>
+                  <span class="lbl">sales lift</span>
+                  <span class="delta" data-delta="single month"></span>
+                </div>
+                <div class="side">
+                  <span class="num" data-target="11300" data-format="int">0</span>
+                  <span class="lbl">page visits</span>
+                  <span class="delta" data-delta="+174.4%"></span>
+                </div>
+              </div>
+              <blockquote class="pnl-quote">"For the first time in a long while, our Tionko branch was <em>packed on weekends.</em>"
+                <cite>Nico S., Restauranteur</cite>
+              </blockquote>
+            </article>
+
+            <!-- Panel 2 · Magical Gems -->
+            <article class="panel" role="tabpanel" data-i="2" aria-labelledby="tab-2">
+              <span class="pnl-ind">Fine Jewelry &middot; 30 days</span>
+              <div class="hero-stat">
+                <span class="num" data-target="527500" data-format="int">0</span>
+                <span class="delta" data-delta="+2,900%"></span>
+                <span class="lbl">monthly views on organic posts</span>
+              </div>
+              <div class="side-stats">
+                <div class="side">
+                  <span class="num" data-target="149" data-format="int">0</span>
+                  <span class="lbl">new contacts</span>
+                  <span class="delta" data-delta="+200%"></span>
+                </div>
+                <div class="side">
+                  <span class="num" data-target="300800" data-format="int">0</span>
+                  <span class="lbl">Reels total views</span>
+                  <span class="delta" data-delta="+11,300%"></span>
+                </div>
+              </div>
+              <blockquote class="pnl-quote">"Our inquiries increased significantly the <em>moment we started working with Fourth Ground.</em>"
+                <cite>Fine Jewelry Business, owner</cite>
+              </blockquote>
+            </article>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Proof Trail · slow editorial marquee -->
+  <div class="trail-wrap" aria-label="Additional client wins">
+    <div class="trail">
+      <span class="trail-lbl">The Proof Trail</span>
+      <div class="trail-track" id="trailTrack">
+        <!-- doubled programmatically for infinite loop -->
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ─────────────────────────────────────────────────
+   Interactive Ledger · Variant A
+   · Number rollup on view (IntersectionObserver)
+   · Tab click switches panel + rerolls numbers
+   · Auto-advance every 7s, pauses on interaction
+   · Proof Trail auto-scrolls, slows on hover
+────────────────────────────────────────────────── */
+(function(){
+  var ledger = document.getElementById('ledger');
+  if (!ledger) return;
+
+  var tabs = ledger.querySelectorAll('.tab');
+  var panels = ledger.querySelectorAll('.panel');
+  var dots = ledger.querySelectorAll('.pdot');
+  var current = 0;
+  var interacted = false;
+  var autoTimer = null;
+  var AUTO_MS = 7000;
+  var ROLL_MS = 1400;
+
+  /* --- number formatters --- */
+  function fmt(v, format){
+    v = Math.round(v);
+    if (format === 'php-k'){
+      // v is the target (e.g., 900000). display as ₱XXX,XXX+
+      return '₱' + Math.round(v).toLocaleString('en-US') + '+';
+    }
+    if (format === 'pct'){
+      return '+' + Math.round(v) + '%';
+    }
+    if (format === 'time-dh'){
+      var d = Math.floor(v/24); var h = v % 24;
+      return d + 'd ' + h + 'h';
+    }
+    return v.toLocaleString('en-US');
+  }
+
+  /* --- rollup single number --- */
+  function rollup(el){
+    var target = parseFloat(el.dataset.target);
+    var format = el.dataset.format || 'int';
+    var start  = 0;
+    var t0     = performance.now();
+    function step(now){
+      var t = Math.min(1, (now - t0) / ROLL_MS);
+      var eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+      var cur = start + (target - start) * eased;
+      el.textContent = fmt(cur, format);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = fmt(target, format);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* --- reveal deltas after main number lands --- */
+  function revealDeltas(panel){
+    var deltas = panel.querySelectorAll('.delta');
+    deltas.forEach(function(d){
+      var txt = d.dataset.delta || '';
+      d.textContent = txt;
+      // trigger the CSS delay
+      requestAnimationFrame(function(){ d.classList.add('show'); });
+    });
+  }
+  function hideDeltas(panel){
+    panel.querySelectorAll('.delta').forEach(function(d){ d.classList.remove('show'); });
+  }
+
+  /* --- switch to panel index i --- */
+  function activate(i){
+    if (i === current) return;
+    tabs.forEach(function(b,k){
+      b.classList.toggle('on', k===i);
+      b.setAttribute('aria-selected', k===i ? 'true':'false');
+    });
+    dots.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+    panels.forEach(function(p,k){
+      if (k===i){
+        p.classList.add('on');
+        // reset numbers to 0 then rollup
+        p.querySelectorAll('.num').forEach(function(n){ n.textContent = '0'; });
+        hideDeltas(p);
+        // small delay for the opacity fade to feel intentional
+        setTimeout(function(){
+          p.querySelectorAll('.num').forEach(rollup);
+          setTimeout(function(){ revealDeltas(p); }, 800);
+        }, 100);
+      } else {
+        p.classList.remove('on');
+      }
+    });
+    current = i;
+  }
+
+  /* --- auto-rotate --- */
+  function startAuto(){
+    stopAuto();
+    autoTimer = setInterval(function(){
+      if (interacted) { stopAuto(); return; }
+      activate((current + 1) % panels.length);
+    }, AUTO_MS);
+  }
+  function stopAuto(){ if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+
+  /* --- tab click --- */
+  tabs.forEach(function(btn,i){
+    btn.addEventListener('click', function(){
+      interacted = true;
+      stopAuto();
+      activate(i);
+    });
+  });
+
+  /* --- fire initial rollup when hero enters viewport --- */
+  var fired = false;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && !fired){
+        fired = true;
+        var first = ledger.querySelector('.panel.on');
+        first.querySelectorAll('.num').forEach(rollup);
+        setTimeout(function(){ revealDeltas(first); }, 800);
+        startAuto();
+      }
+    });
+  }, { threshold: 0.35 });
+  io.observe(ledger);
+
+  /* ─── Build the proof trail ─── */
+  var trailData = [
+    ['Marinara Ristorante', 'Weekdays busier than weekends'],
+    ['Fitness at Your Door', '+40% sales', 'US market'],
+    ['Jaca Mountain Peak', '+141% new contacts'],
+    ['Valerie T.', '+40% sales', 'at 60% less ad spend'],
+    ['Nico S.', 'Tionko packed on weekends'],
+    ['Flourish Artisan Bakery', 'Davao craft bakery'],
+    ['Print Online Middle East', 'International retail'],
+    ['Amazon FBA · Samara M.', 'First masterclass launched'],
+    ['Ted Ryce · Legendary Life', 'Global fitness coaching'],
+    ['El Farra Group', 'Canon LFP sales quota hit'],
+  ];
+  var track = document.getElementById('trailTrack');
+  function buildTrail(){
+    var html = '';
+    for (var i = 0; i < 2; i++){ // double it for seamless marquee
+      trailData.forEach(function(row){
+        html += '<span class="trail-item"><b>' + row[0] + '</b> &nbsp;<em>' + row[1] + '</em>';
+        if (row[2]) html += ' &middot; ' + row[2];
+        html += '</span><span class="trail-sep">&middot;</span>';
+      });
+    }
+    track.innerHTML = html;
+  }
+  buildTrail();
+})();
+</script>
+
+</body>
+</html>

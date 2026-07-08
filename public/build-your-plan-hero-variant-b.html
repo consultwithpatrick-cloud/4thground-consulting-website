@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Build Your Plan Hero · Variant B · Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+/* ─── Brand tokens (identical to Variant A) ─── */
+@font-face{font-family:'GI';src:url('fonts/GlacialIndifference-Regular.otf') format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'GI';src:url('fonts/GlacialIndifference-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'GI';src:url('fonts/GlacialIndifference-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'GI';src:url('fonts/GlacialIndifference-Bold.otf') format('opentype');font-weight:800;font-display:swap}
+
+:root{
+  --c:#3A3A3B;
+  --f:#586B55;
+  --f2:#4A5C47;
+  --s:#ABBBA1;
+  --m:#806983;
+  --l:#AE9EB8;
+  --lin:#E5DCD3;
+  --cr:#FAF9F6;
+  --warm:#F5F2ED;
+  --dk:#2E2E31;
+  --ink:#1E1C1A;
+  --ease-in:cubic-bezier(0.16,1,0.3,1);
+  --ease-inter:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'GI','Glacial Indifference','Inter',sans-serif;background:var(--cr);color:var(--c);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+::selection{background:rgba(88,107,85,0.22)}
+
+/* ─── Preview badge ─── */
+.preview-badge{position:fixed;top:12px;left:12px;z-index:1000;padding:6px 12px;background:rgba(30,28,26,0.86);color:rgba(250,249,246,0.90);backdrop-filter:blur(10px);border-radius:999px;font-size:10px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;font-family:'GI',sans-serif;border:1px solid rgba(250,249,246,0.14)}
+.preview-badge b{color:#fff;font-weight:800;margin-right:6px}
+
+/* ─── Header (glassmorphism) ─── */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px clamp(20px,3vw,32px);background:rgba(250,249,246,0.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(58,58,59,0.04);display:flex;align-items:center;justify-content:space-between}
+.hdr-mark{font-family:'Playfair Display',serif;font-weight:400;font-style:normal;font-size:1.15rem;color:var(--c);letter-spacing:-0.005em;text-decoration:none}
+.hdr-mark b{font-weight:600}
+.hdr-mark em{font-style:italic;color:var(--f);font-weight:500}
+.hdr-nav{display:flex;gap:clamp(14px,2vw,28px);align-items:center}
+.hdr-link{font-family:'GI',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:0.32em;text-transform:uppercase;color:rgba(58,58,59,0.62);text-decoration:none;transition:color 0.25s}
+.hdr-link:hover{color:var(--c)}
+.hdr-cta{background:var(--f);color:#fff;padding:10px 22px;border-radius:999px;font-family:'GI',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 22px rgba(88,107,85,0.22);transition:background 0.25s ease,transform 0.25s ease}
+.hdr-cta:hover{background:var(--f2);transform:translateY(-1px)}
+@media(max-width:700px){.hdr-nav .hdr-link{display:none}}
+
+/* ─── Hero ─── */
+.hero{padding:clamp(96px,14vh,132px) clamp(20px,3vw,32px) clamp(28px,4vh,44px);max-width:1400px;margin:0 auto}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,4vw,64px);align-items:center;min-height:calc(100vh - 220px)}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:clamp(28px,4vh,44px);min-height:auto}}
+
+/* ─ Left column ─ */
+.left{max-width:520px}
+.strip{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;background:rgba(88,107,85,0.06);border:1px solid rgba(88,107,85,0.12);border-radius:999px;font-family:'GI',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--f);margin-bottom:clamp(20px,3vh,30px)}
+.strip::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--f);animation:pulse 2.8s var(--ease-in) infinite}
+@keyframes pulse{0%,100%{opacity:0.55;transform:scale(1)}50%{opacity:1;transform:scale(1.20)}}
+.strip b{color:rgba(58,58,59,0.42);font-weight:700;letter-spacing:0.24em}
+
+.h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-style:normal;font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.02;color:var(--c);letter-spacing:-0.02em;margin-bottom:clamp(18px,2.5vh,26px)}
+.h1 em{font-style:italic;font-weight:600;color:var(--f)}
+
+.sub{font-size:clamp(0.98rem,1.15vw,1.08rem);color:rgba(58,58,59,0.66);line-height:1.75;font-weight:300;margin-bottom:clamp(26px,4vh,38px);max-width:460px}
+.sub b{font-weight:400;color:var(--c)}
+
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.cta-p{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;background:var(--f);color:#fff;border-radius:999px;font-family:'GI',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 28px rgba(88,107,85,0.22);transition:background 0.25s,transform 0.25s,box-shadow 0.25s}
+.cta-p:hover{background:var(--f2);transform:translateY(-2px);box-shadow:0 14px 40px rgba(88,107,85,0.32)}
+.cta-p svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;transition:transform 0.25s}
+.cta-p:hover svg{transform:translateX(4px)}
+.cta-g{display:inline-flex;align-items:center;padding:15px 26px;background:transparent;color:var(--c);border:1.5px solid rgba(58,58,59,0.12);border-radius:999px;font-family:'GI',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;transition:all 0.25s}
+.cta-g:hover{border-color:rgba(88,107,85,0.42);background:rgba(88,107,85,0.03);transform:translateY(-2px)}
+
+.trust{font-size:0.78rem;color:rgba(58,58,59,0.42);line-height:1.6;font-weight:300;margin-top:6px}
+.trust b{color:rgba(58,58,59,0.62);font-weight:400}
+
+/* ─ Right column · Ledger + Stacked Sheets ─ */
+.ledger{background:#fff;border:1px solid rgba(58,58,59,0.06);border-radius:1.5rem;padding:clamp(22px,2.4vw,30px);box-shadow:0 2px 4px rgba(58,58,59,0.02),0 30px 68px -34px rgba(88,107,85,0.22);position:relative;overflow:hidden}
+.ledger::before{content:'';position:absolute;inset:-40% 40% 40% -40%;background:radial-gradient(ellipse at 30% 30%,rgba(88,107,85,0.08) 0%,transparent 60%);pointer-events:none;animation:breathe 8s var(--ease-in) infinite}
+@keyframes breathe{0%,100%{opacity:0.55;transform:scale(1)}50%{opacity:0.95;transform:scale(1.06)}}
+
+.ledger-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(14px,1.8vh,20px);position:relative;z-index:1}
+.ledger-lbl{font-family:'GI',sans-serif;font-size:9px;font-weight:800;letter-spacing:0.42em;text-transform:uppercase;color:var(--f);opacity:0.72}
+.ledger-meta{font-family:'GI',sans-serif;font-size:9px;font-weight:400;letter-spacing:0.24em;text-transform:uppercase;color:rgba(58,58,59,0.35);font-style:italic}
+
+.sheets{display:flex;flex-direction:column;gap:clamp(10px,1.4vh,14px);position:relative;z-index:1}
+
+/* Individual sheet */
+.sheet{position:relative;padding:clamp(14px,1.8vh,18px) clamp(16px,1.8vw,20px);border-radius:1.05rem;background:rgba(88,107,85,0.03);border:1px solid rgba(88,107,85,0.10);opacity:0;transform:translateY(16px);transition:opacity 0.7s var(--ease-in),transform 0.7s var(--ease-in)}
+.sheet.reveal{opacity:1;transform:none}
+.sheet:hover{background:rgba(88,107,85,0.05);border-color:rgba(88,107,85,0.16)}
+.sheet.accent{border-left:3px solid var(--f);padding-left:calc(clamp(16px,1.8vw,20px) - 2px)}
+
+.sheet-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.sheet-name{font-family:'Playfair Display',Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(1.05rem,1.3vw,1.20rem);color:var(--c);line-height:1.20;letter-spacing:-0.008em}
+.sheet-name em{font-style:italic;font-weight:500;color:var(--f)}
+.sheet-ind{font-family:'GI',sans-serif;font-size:8.5px;font-weight:800;letter-spacing:0.32em;text-transform:uppercase;color:rgba(58,58,59,0.42);white-space:nowrap}
+
+.sheet-stats{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(10px,1.4vw,16px);align-items:end;padding:6px 0 8px}
+@media(max-width:520px){.sheet-stats{grid-template-columns:1fr 1fr;gap:12px}}
+.stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat.hero .num{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.7rem,2.6vw,2.1rem);line-height:0.98;color:var(--f);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.stat .num{font-family:'Playfair Display',Georgia,serif;font-style:normal;font-weight:400;font-size:clamp(1.15rem,1.5vw,1.30rem);line-height:1;color:var(--c);letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+.stat .lbl{font-family:'GI',sans-serif;font-size:0.68rem;font-weight:400;color:rgba(58,58,59,0.55);letter-spacing:0.02em;line-height:1.35;margin-top:3px}
+.stat .delta{font-family:'GI',sans-serif;font-size:0.64rem;font-weight:700;color:var(--f);letter-spacing:0.02em;margin-top:2px;opacity:0;transition:opacity 0.45s var(--ease-in)}
+.stat .delta.show{opacity:1}
+
+.sheet-quote{margin:6px 0 0;padding:8px 0 0;border-top:1px dotted rgba(58,58,59,0.14);font-family:'Playfair Display',Georgia,serif;font-style:normal;font-weight:400;font-size:0.90rem;line-height:1.45;color:rgba(58,58,59,0.72);letter-spacing:-0.002em}
+.sheet-quote em{font-style:italic;font-weight:500;color:var(--f)}
+.sheet-quote cite{font-family:'GI',sans-serif;font-style:normal;font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(58,58,59,0.42);margin-left:6px}
+
+/* ─── Proof Trail (same as Variant A) ─── */
+.trail-wrap{margin:clamp(28px,4vh,40px) auto 0;max-width:1400px;padding:0 clamp(20px,3vw,32px);position:relative}
+.trail{position:relative;overflow:hidden;padding:clamp(14px,1.6vh,18px) 0;border-top:1px solid rgba(58,58,59,0.06);border-bottom:1px solid rgba(58,58,59,0.06)}
+.trail::before,.trail::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.trail::before{left:0;background:linear-gradient(90deg,var(--cr) 0%,transparent 100%)}
+.trail::after{right:0;background:linear-gradient(270deg,var(--cr) 0%,transparent 100%)}
+.trail-lbl{position:absolute;top:50%;left:0;transform:translateY(-50%);z-index:3;padding:6px 14px 6px 0;background:var(--cr);font-family:'GI',sans-serif;font-size:8.5px;font-weight:800;letter-spacing:0.42em;text-transform:uppercase;color:var(--f);opacity:0.62}
+.trail-track{display:inline-flex;gap:clamp(20px,3vw,32px);white-space:nowrap;padding-left:clamp(140px,15vw,180px);animation:marquee 55s linear infinite;font-family:'GI',sans-serif;font-size:0.86rem;color:rgba(58,58,59,0.62);line-height:1;font-weight:300;align-items:center}
+.trail:hover .trail-track{animation-duration:180s}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.trail-item b{color:var(--c);font-weight:400}
+.trail-item em{font-style:normal;color:var(--f);font-weight:700;letter-spacing:0.02em}
+.trail-sep{color:rgba(58,58,59,0.22);font-size:1.4em;line-height:0}
+
+@media(prefers-reduced-motion:reduce){
+  .strip::before,.ledger::before,.trail-track{animation:none}
+  .sheet{transition:none;opacity:1;transform:none}
+}
+
+@media(max-width:760px){
+  .ledger{padding:20px}
+  .stat.hero .num{font-size:1.6rem}
+  .trail::before,.trail::after{width:40px}
+  .trail-lbl{position:relative;transform:none;top:auto;padding:0 14px 6px 0;display:block}
+  .trail{padding-top:32px}
+  .trail-track{padding-left:0;animation-duration:38s}
+}
+</style>
+</head>
+<body>
+
+<div class="preview-badge"><b>PREVIEW</b> Hero Redesign · Variant B · Split Sheets</div>
+
+<header class="hdr" role="banner">
+  <a class="hdr-mark" href="build-your-plan.html"><b>Fourth</b> <em>Ground</em></a>
+  <nav class="hdr-nav">
+    <a class="hdr-link" href="build-your-plan.html#packages">Packages</a>
+    <a class="hdr-link" href="build-your-plan.html#results">Results</a>
+    <a class="hdr-link" href="build-your-plan.html#alacarte">A La Carte</a>
+    <a class="hdr-cta" href="build-your-plan.html#book">Book a Call</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-grid">
+
+      <!-- LEFT · Editorial statement -->
+      <div class="left">
+        <div class="strip">
+          <span>Build Your Growth Plan</span>
+          <b>&middot; Hero Preview</b>
+        </div>
+        <h1 class="h1" id="h1">Real Filipino brands. <em>Real revenue moved.</em></h1>
+        <p class="sub">Sales up <b>40%</b> in the first month. Ad spend cut by <b>60%</b>. Weekends packed at Tionko. These are receipts from Fourth Ground clients this year. <b>Read the numbers first, then decide.</b></p>
+        <div class="ctas">
+          <a class="cta-p" href="build-your-plan.html#book">Book a Strategy Call
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="cta-g" href="build-your-plan.html#packages">See Growth Plans</a>
+        </div>
+        <p class="trust">No obligation &middot; No generic pitch &middot; <b>Just a clear conversation about where your business is and where it should be.</b></p>
+      </div>
+
+      <!-- RIGHT · Ledger with three stacked sheets -->
+      <div class="right">
+        <div class="ledger" id="ledger">
+
+          <header class="ledger-hd">
+            <span class="ledger-lbl">Client Ledger &middot; 30-day view</span>
+            <span class="ledger-meta">3 live engagements</span>
+          </header>
+
+          <div class="sheets" id="sheets">
+
+            <!-- Sheet 1 · MACE -->
+            <article class="sheet accent" data-i="0">
+              <div class="sheet-top">
+                <p class="sheet-name">MACE <em>by Dr Mace</em></p>
+                <span class="sheet-ind">Medical Aesthetic Clinic</span>
+              </div>
+              <div class="sheet-stats">
+                <div class="stat hero">
+                  <span class="num" data-target="1885400" data-format="int">0</span>
+                  <span class="lbl">monthly views</span>
+                  <span class="delta" data-delta="+2,000%"></span>
+                </div>
+                <div class="stat">
+                  <span class="num" data-target="581" data-format="int">0</span>
+                  <span class="lbl">direct messages</span>
+                  <span class="delta" data-delta="+174.5%"></span>
+                </div>
+                <div class="stat">
+                  <span class="num" data-target="487" data-format="int">0</span>
+                  <span class="lbl">new contacts</span>
+                  <span class="delta" data-delta="+168.6%"></span>
+                </div>
+              </div>
+              <blockquote class="sheet-quote">"Our premium treatments became <em>our highest-converting offers.</em>" <cite>Medical Aesthetic Clinic</cite></blockquote>
+            </article>
+
+            <!-- Sheet 2 · Ramenikko -->
+            <article class="sheet accent" data-i="1">
+              <div class="sheet-top">
+                <p class="sheet-name"><em>Ramenikko</em></p>
+                <span class="sheet-ind">Restaurant &middot; Davao</span>
+              </div>
+              <div class="sheet-stats">
+                <div class="stat hero">
+                  <span class="num" data-target="900000" data-format="php-k">0</span>
+                  <span class="lbl">new revenue in 1 month</span>
+                  <span class="delta" data-delta="single month"></span>
+                </div>
+                <div class="stat">
+                  <span class="num" data-target="40" data-format="pct">0</span>
+                  <span class="lbl">sales lift</span>
+                  <span class="delta" data-delta="30-day window"></span>
+                </div>
+                <div class="stat">
+                  <span class="num" data-target="11300" data-format="int">0</span>
+                  <span class="lbl">page visits</span>
+                  <span class="delta" data-delta="+174.4%"></span>
+                </div>
+              </div>
+              <blockquote class="sheet-quote">"For the first time, our Tionko branch was <em>packed on weekends.</em>" <cite>Nico S., Restauranteur</cite></blockquote>
+            </article>
+
+            <!-- Sheet 3 · Magical Gems -->
+            <article class="sheet accent" data-i="2">
+              <div class="sheet-top">
+                <p class="sheet-name">Magical <em>Gems</em></p>
+                <span class="sheet-ind">Fine Jewelry</span>
+              </div>
+              <div class="sheet-stats">
+                <div class="stat hero">
+                  <span class="num" data-target="527500" data-format="int">0</span>
+                  <span class="lbl">monthly views</span>
+                  <span class="delta" data-delta="+2,900%"></span>
+                </div>
+                <div class="stat">
+                  <span class="num" data-target="149" data-format="int">0</span>
+                  <span class="lbl">new contacts</span>
+                  <span class="delta" data-delta="+200%"></span>
+                </div>
+                <div class="stat">
+                  <span class="num" data-target="300800" data-format="int">0</span>
+                  <span class="lbl">Reels views</span>
+                  <span class="delta" data-delta="+11,300%"></span>
+                </div>
+              </div>
+              <blockquote class="sheet-quote">"Our inquiries increased significantly the <em>moment we started with Fourth Ground.</em>" <cite>Fine Jewelry Business</cite></blockquote>
+            </article>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Proof Trail -->
+  <div class="trail-wrap" aria-label="Additional client wins">
+    <div class="trail">
+      <span class="trail-lbl">The Proof Trail</span>
+      <div class="trail-track" id="trailTrack">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ─────────────────────────────────────────────────
+   Split-Sheets Ledger · Variant B
+   · Three sheets fade+slide up sequentially on view
+   · Each sheet's numbers roll up during its reveal
+   · No auto-rotate. Static grid. All numbers visible.
+   · Hover a sheet = subtle emphasis, no data change.
+────────────────────────────────────────────────── */
+(function(){
+  var ledger = document.getElementById('ledger');
+  if (!ledger) return;
+
+  var sheets = ledger.querySelectorAll('.sheet');
+  var ROLL_MS = 1400;
+  var STAGGER = 300; // ms between each sheet reveal
+
+  function fmt(v, format){
+    v = Math.round(v);
+    if (format === 'php-k') return '₱' + v.toLocaleString('en-US') + '+';
+    if (format === 'pct')   return '+' + v + '%';
+    if (format === 'time-dh'){
+      var d = Math.floor(v/24); var h = v % 24;
+      return d + 'd ' + h + 'h';
+    }
+    return v.toLocaleString('en-US');
+  }
+
+  function rollup(el){
+    var target = parseFloat(el.dataset.target);
+    var format = el.dataset.format || 'int';
+    var t0 = performance.now();
+    function step(now){
+      var t = Math.min(1, (now - t0) / ROLL_MS);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var cur = 0 + (target - 0) * eased;
+      el.textContent = fmt(cur, format);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = fmt(target, format);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function revealSheet(sheet, delay){
+    setTimeout(function(){
+      sheet.classList.add('reveal');
+      // roll up numbers in this sheet
+      sheet.querySelectorAll('.num').forEach(rollup);
+      // reveal delta chips after the rollup lands
+      setTimeout(function(){
+        sheet.querySelectorAll('.delta').forEach(function(d){
+          d.textContent = d.dataset.delta || '';
+          d.classList.add('show');
+        });
+      }, ROLL_MS - 200);
+    }, delay);
+  }
+
+  var fired = false;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && !fired){
+        fired = true;
+        sheets.forEach(function(sheet, i){
+          revealSheet(sheet, i * STAGGER);
+        });
+      }
+    });
+  }, { threshold: 0.30 });
+  io.observe(ledger);
+
+  /* ─── Proof trail (same as Variant A) ─── */
+  var trailData = [
+    ['Marinara Ristorante', 'Weekdays busier than weekends'],
+    ['Fitness at Your Door', '+40% sales', 'US market'],
+    ['Jaca Mountain Peak', '+141% new contacts'],
+    ['Valerie T.', '+40% sales', 'at 60% less ad spend'],
+    ['Nico S.', 'Tionko packed on weekends'],
+    ['Flourish Artisan Bakery', 'Davao craft bakery'],
+    ['Print Online Middle East', 'International retail'],
+    ['Amazon FBA · Samara M.', 'First masterclass launched'],
+    ['Ted Ryce · Legendary Life', 'Global fitness coaching'],
+    ['El Farra Group', 'Canon LFP sales quota hit'],
+  ];
+  var track = document.getElementById('trailTrack');
+  var html = '';
+  for (var i = 0; i < 2; i++){
+    trailData.forEach(function(row){
+      html += '<span class="trail-item"><b>' + row[0] + '</b> &nbsp;<em>' + row[1] + '</em>';
+      if (row[2]) html += ' &middot; ' + row[2];
+      html += '</span><span class="trail-sep">&middot;</span>';
+    });
+  }
+  track.innerHTML = html;
+})();
+</script>
+
+</body>
+</html>

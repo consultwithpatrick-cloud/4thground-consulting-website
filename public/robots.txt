@@ -1,0 +1,71 @@
+# Fourth Ground Consulting - robots.txt
+# Allow all search engines and AI crawlers full access
+
+User-agent: *
+Allow: /
+
+# Explicitly welcome Google crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Bing / Microsoft
+User-agent: Bingbot
+Allow: /
+
+# AI Discovery Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# Sitemaps
+Sitemap: https://4thground.consulting/sitemap.xml
+
+# Block draft/non-published pages (v2/v3/OLD/staging/revert variants + private assets)
+# About Us index page is intentionally taken down 2026-06-01 while the redesign is finalised.
+# /about/patmae and /about/patrick remain indexable (status: ready in publish.config.json).
+Disallow: /about.html
+Disallow: /landing1.html
+Disallow: /clarity-v2.html
+Disallow: /build-your-plan-v2.html
+Disallow: /build-your-plan-v3.html
+Disallow: /build-your-planOLD.html
+Disallow: /coaching-with-patmae.html
+Disallow: /coaching-with-patmae-staging.html
+Disallow: /coaching-with-patmae-revert1.html
+Disallow: /coaching-with-patmae-revert2.html
+Disallow: /pickleball-keychains-proposal.html
+Disallow: /archive/
+Disallow: /references/
+
+# Private proposals (custom growth proposals for individual leads)
+# Every file in /proposals/ is private and should never be indexed.
+Disallow: /proposals/
